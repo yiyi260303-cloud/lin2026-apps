@@ -1,4 +1,6 @@
-# lin2026 免費小工具（20 個 HTML / PWA App）
+# lin2026
+
+網站：https://yiyi260303-cloud.github.io/lin2026-apps/ 免費小工具（20 個 HTML / PWA App）
 
 免費、免下載、不用註冊。開啟任一 App 後按「安裝到桌面」，即可存成手機桌面捷徑（PWA）。歡迎分享與二創，請保留 lin2026 小標誌與本說明。
 
