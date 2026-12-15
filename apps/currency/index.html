@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>💱 匯率換算｜lin2026</title><meta name="description" content="出國、網購先換算。連網時抓最新匯率，離線用參考值。">
+<meta property="og:type" content="website"><meta property="og:title" content="💱 匯率換算｜lin2026">
+<meta property="og:description" content="出國、網購先換算。連網時抓最新匯率，離線用參考值。 免費、免下載，按「安裝到桌面」存成捷徑，歡迎分享與二創。">
+<meta property="og:image" content="https://yiyi260303-cloud.github.io/lin2026-apps/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f766e"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../../icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="💱 匯率換算">
+<link rel="apple-touch-icon" href="../../icons/icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background:#f4f7f5;color:#17352b}
+header{position:sticky;top:0;background:#0f766e;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;z-index:5}
+header a{color:#fff;text-decoration:none;font-weight:700}.logo{margin-left:auto;background:#fff;color:#0f766e;border-radius:999px;padding:4px 10px;font-weight:900;letter-spacing:.5px;font-size:13px}
+main{max-width:640px;margin:0 auto;padding:18px 16px 110px}.card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 4px 18px rgba(0,0,0,.07);margin:14px 0}
+h1{font-size:26px;margin:6px 0}h2{font-size:18px}.muted{color:#5b6b64;font-size:14px;line-height:1.6}
+label{display:block;font-weight:700;margin:12px 0 6px}input,select,textarea{width:100%;padding:13px;border:1.5px solid #cbd5d1;border-radius:12px;font-size:17px;background:#fff}
+button,.btn{display:inline-block;border:0;background:#0f766e;color:#fff;padding:13px 18px;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;text-decoration:none;text-align:center}
+button.secondary{background:#e6f2ef;color:#0f766e}button.danger{background:#fee2e2;color:#b91c1c}.row{display:flex;gap:10px}.row>*{flex:1}
+.result{font-size:24px;font-weight:900;color:#0f766e;word-break:break-all;line-height:1.4}.list{list-style:none;padding:0}.list li{display:flex;gap:10px;align-items:center;background:#f8faf9;border-radius:12px;padding:12px;margin:8px 0}
+.list li span{flex:1;word-break:break-all}.done{text-decoration:line-through;color:#94a3b8}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.app{display:block;background:#fff;border-radius:18px;padding:18px;text-decoration:none;color:#17352b;box-shadow:0 4px 18px rgba(0,0,0,.07)}
+.app .icon{font-size:36px}.app b{display:block;font-size:18px;margin:8px 0 4px}.app small{color:#5b6b64;line-height:1.5}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.keys button{background:#eef4f2;color:#17352b;font-size:20px;padding:16px 0}.keys button.eq{background:#0f766e;color:#fff}
+progress{width:100%;height:22px}.big{font-size:52px;font-weight:900;text-align:center;color:#0f766e}
+.installbar{position:fixed;left:12px;right:12px;bottom:12px;max-width:616px;margin:auto;background:#17352b;color:#fff;border-radius:16px;padding:12px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:9}
+.installbar p{flex:1;margin:0;font-size:14px;line-height:1.4}.installbar button{background:#f59e0b;color:#111827;white-space:nowrap}
+footer{text-align:center;color:#7a8a82;font-size:13px;padding:20px}.check{display:flex;gap:8px;align-items:center;font-weight:600}.check input{width:auto}
+@media(max-width:380px){.grid{grid-template-columns:1fr 1fr}.app{padding:14px}}
+</style></head><body>
+<header><a href="../../">← 全部 App</a><span class="logo">lin2026</span></header>
+<main><h1>💱 匯率換算</h1><p class="muted">出國、網購先換算。連網時抓最新匯率，離線用參考值。</p>
+<div class="card"><label>金額</label><input id="amt" type="number" value="1000" oninput="calc()">
+<div class="row"><div><label>從</label><select id="from" onchange="calc()"></select></div><div><label>換成</label><select id="to" onchange="calc()"></select></div></div>
+<p class="result" id="out">計算中…</p><p class="muted" id="note"></p><button onclick="load()" style="width:100%">更新最新匯率</button></div>
+<div class="card"><h2>喜歡這個小工具？</h2><p class="muted">按下方「安裝到桌面」，就能像 App 一樣從手機桌面開啟。免費使用，歡迎分享與二創，請保留 lin2026 小標誌。</p>
+<div class="row"><button onclick="installApp()">📲 安裝到桌面</button><button class="secondary" onclick="shareApp()">分享給朋友</button></div></div>
+</main><footer>lin2026 © 免費小工具 · 資料只存在你的手機（有註明者除外）</footer>
+<div class="installbar"><p><b>💱 匯率換算</b><br>存到桌面，下次一按就開</p><button onclick="installApp()">安裝</button></div>
+<script>const SW_PATH="../../sw.js";
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
+async function installApp(){
+  if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;return;}
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  alert(ios?'iPhone / iPad 安裝方法：\n1. 用 Safari 開啟本頁\n2. 點下方「分享」按鈕\n3. 選「加入主畫面」\n4. 點「新增」，桌面就會出現捷徑':'Android 安裝方法：\n1. 用 Chrome 開啟本頁\n2. 點右上角 ⋮ 選單\n3. 選「安裝應用程式」或「加入主畫面」\n\n若已安裝，桌面會直接開啟這個 App。');
+}
+async function shareApp(){
+  const data={title:document.title,text:document.title+'｜lin2026 免費小工具，歡迎分享與二創',url:location.href};
+  if(navigator.share){try{await navigator.share(data)}catch(e){}}
+  else{await navigator.clipboard.writeText(data.text+' '+data.url);alert('連結已複製，可以貼給朋友了！');}
+}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register(SW_PATH).catch(()=>{}));}
+
+
+const names={TWD:'台幣',USD:'美元',JPY:'日圓',EUR:'歐元',CNY:'人民幣',HKD:'港幣',KRW:'韓元',GBP:'英鎊',AUD:'澳幣'};
+let rates={TWD:1,USD:32,JPY:.21,EUR:35,CNY:4.5,HKD:4.1,KRW:.023,GBP:41,AUD:21}; // 每單位約合台幣，僅供離線參考
+from.innerHTML=Object.keys(names).map(k=>`<option value="${k}">${names[k]} ${k}</option>`).join('');
+to.innerHTML=from.innerHTML;to.value='USD';
+function calc(){const y=+amt.value*rates[from.value]/rates[to.value];
+ out.textContent=`${(+amt.value).toLocaleString()} ${from.value} ≈ ${y.toLocaleString(undefined,{maximumFractionDigits:2})} ${to.value}`;}
+async function load(){note.textContent='更新中…';
+ try{const r=await fetch('https://api.frankfurter.app/latest?from=TWD&to='+Object.keys(names).filter(k=>k!=='TWD').join(','));
+ const j=await r.json();for(const k in j.rates)rates[k]=1/j.rates[k];rates.TWD=1;
+ note.textContent='匯率日期：'+j.date+'（僅供參考，實際以銀行為準）';}
+ catch(e){note.textContent='目前離線，使用參考匯率，實際以銀行為準。';}calc();}
+load();
+</script></body></html>

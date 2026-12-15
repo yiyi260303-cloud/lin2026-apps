@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>lin2026 免費小工具｜lin2026</title><meta name="description" content="20 個簡單好用的手機小 App，免費安裝到桌面，歡迎分享與二創。">
+<meta property="og:type" content="website"><meta property="og:title" content="lin2026 免費小工具｜lin2026">
+<meta property="og:description" content="20 個簡單好用的手機小 App，免費安裝到桌面，歡迎分享與二創。 免費、免下載，按「安裝到桌面」存成捷徑，歡迎分享與二創。">
+<meta property="og:image" content="https://yiyi260303-cloud.github.io/lin2026-apps/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f766e"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="lin2026 免費小工具">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background:#f4f7f5;color:#17352b}
+header{position:sticky;top:0;background:#0f766e;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;z-index:5}
+header a{color:#fff;text-decoration:none;font-weight:700}.logo{margin-left:auto;background:#fff;color:#0f766e;border-radius:999px;padding:4px 10px;font-weight:900;letter-spacing:.5px;font-size:13px}
+main{max-width:640px;margin:0 auto;padding:18px 16px 110px}.card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 4px 18px rgba(0,0,0,.07);margin:14px 0}
+h1{font-size:26px;margin:6px 0}h2{font-size:18px}.muted{color:#5b6b64;font-size:14px;line-height:1.6}
+label{display:block;font-weight:700;margin:12px 0 6px}input,select,textarea{width:100%;padding:13px;border:1.5px solid #cbd5d1;border-radius:12px;font-size:17px;background:#fff}
+button,.btn{display:inline-block;border:0;background:#0f766e;color:#fff;padding:13px 18px;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;text-decoration:none;text-align:center}
+button.secondary{background:#e6f2ef;color:#0f766e}button.danger{background:#fee2e2;color:#b91c1c}.row{display:flex;gap:10px}.row>*{flex:1}
+.result{font-size:24px;font-weight:900;color:#0f766e;word-break:break-all;line-height:1.4}.list{list-style:none;padding:0}.list li{display:flex;gap:10px;align-items:center;background:#f8faf9;border-radius:12px;padding:12px;margin:8px 0}
+.list li span{flex:1;word-break:break-all}.done{text-decoration:line-through;color:#94a3b8}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.app{display:block;background:#fff;border-radius:18px;padding:18px;text-decoration:none;color:#17352b;box-shadow:0 4px 18px rgba(0,0,0,.07)}
+.app .icon{font-size:36px}.app b{display:block;font-size:18px;margin:8px 0 4px}.app small{color:#5b6b64;line-height:1.5}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.keys button{background:#eef4f2;color:#17352b;font-size:20px;padding:16px 0}.keys button.eq{background:#0f766e;color:#fff}
+progress{width:100%;height:22px}.big{font-size:52px;font-weight:900;text-align:center;color:#0f766e}
+.installbar{position:fixed;left:12px;right:12px;bottom:12px;max-width:616px;margin:auto;background:#17352b;color:#fff;border-radius:16px;padding:12px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:9}
+.installbar p{flex:1;margin:0;font-size:14px;line-height:1.4}.installbar button{background:#f59e0b;color:#111827;white-space:nowrap}
+footer{text-align:center;color:#7a8a82;font-size:13px;padding:20px}.check{display:flex;gap:8px;align-items:center;font-weight:600}.check input{width:auto}
+@media(max-width:380px){.grid{grid-template-columns:1fr 1fr}.app{padding:14px}}
+</style></head><body>
+<header><a href="./">lin2026 小工具</a><span class="logo">lin2026</span></header>
+<main><h1>lin2026 免費小工具</h1><p class="muted">20 個簡單好用的手機小 App，免費安裝到桌面，歡迎分享與二創。</p>
+<div class="card"><h2>免費、免下載、不用註冊</h2>
+<p class="muted">20 個台灣日常最常用的小工具。點進任一個 App，按「安裝到桌面」，就能存成手機桌面捷徑，像一般 App 一樣開啟。歡迎分享與二創，請保留 lin2026 小標誌。</p>
+<input id="q" placeholder="搜尋 App，例如：記帳、發票、停車" oninput="filterApps()"></div>
+<div class="grid"><a class="app" href="apps/calculator/" data-name="計算機 買東西、算帳、AA 制都好用，大按鈕不怕按錯。"><span class="icon">🧮</span><b>計算機</b><small>買東西、算帳、AA 制都好用，大按鈕不怕按錯。</small></a>
+<a class="app" href="apps/expense/" data-name="記帳本 隨手記支出，自動加總，資料存在手機裡不外傳。"><span class="icon">💰</span><b>記帳本</b><small>隨手記支出，自動加總，資料存在手機裡不外傳。</small></a>
+<a class="app" href="apps/todo/" data-name="待辦清單 買菜、繳費、重要事情先記下來，做完打勾。"><span class="icon">✅</span><b>待辦清單</b><small>買菜、繳費、重要事情先記下來，做完打勾。</small></a>
+<a class="app" href="apps/pomodoro/" data-name="番茄鐘 專心 25 分鐘、休息 5 分鐘，讀書工作都適用。"><span class="icon">🍅</span><b>番茄鐘</b><small>專心 25 分鐘、休息 5 分鐘，讀書工作都適用。</small></a>
+<a class="app" href="apps/unit/" data-name="單位換算 公分、台斤、坪、華氏溫度，一次換算好。"><span class="icon">📏</span><b>單位換算</b><small>公分、台斤、坪、華氏溫度，一次換算好。</small></a>
+<a class="app" href="apps/currency/" data-name="匯率換算 出國、網購先換算。連網時抓最新匯率，離線用參考值。"><span class="icon">💱</span><b>匯率換算</b><small>出國、網購先換算。連網時抓最新匯率，離線用參考值。</small></a>
+<a class="app" href="apps/bmi/" data-name="BMI 健康計算 輸入身高體重，快速看健康範圍。"><span class="icon">❤️</span><b>BMI 健康計算</b><small>輸入身高體重，快速看健康範圍。</small></a>
+<a class="app" href="apps/water/" data-name="喝水紀錄 每天喝水打卡，目標自己設定。"><span class="icon">💧</span><b>喝水紀錄</b><small>每天喝水打卡，目標自己設定。</small></a>
+<a class="app" href="apps/password/" data-name="密碼產生器 產生好記又安全的密碼，在手機上產生不外傳。"><span class="icon">🔐</span><b>密碼產生器</b><small>產生好記又安全的密碼，在手機上產生不外傳。</small></a>
+<a class="app" href="apps/qrcode/" data-name="QR Code 產生器 把網址、文字、電話變成 QR Code，方便分享。"><span class="icon">🔳</span><b>QR Code 產生器</b><small>把網址、文字、電話變成 QR Code，方便分享。</small></a>
+<a class="app" href="apps/lottery/" data-name="抽籤選號 聚餐抽籤、大樂透與威力彩隨機選號。"><span class="icon">🎲</span><b>抽籤選號</b><small>聚餐抽籤、大樂透與威力彩隨機選號。</small></a>
+<a class="app" href="apps/timer/" data-name="碼表倒數 運動、煮東西、讀書計時都方便。"><span class="icon">⏱️</span><b>碼表倒數</b><small>運動、煮東西、讀書計時都方便。</small></a>
+<a class="app" href="apps/parking/" data-name="停車位置 記樓層、車位與位置，逛完賣場不迷路。"><span class="icon">🅿️</span><b>停車位置</b><small>記樓層、車位與位置，逛完賣場不迷路。</small></a>
+<a class="app" href="apps/loan/" data-name="貸款試算 房貸、車貸每月要繳多少，先算清楚。"><span class="icon">🏠</span><b>貸款試算</b><small>房貸、車貸每月要繳多少，先算清楚。</small></a>
+<a class="app" href="apps/fuel/" data-name="油耗計算 加油後算油耗與每公里成本。"><span class="icon">⛽</span><b>油耗計算</b><small>加油後算油耗與每公里成本。</small></a>
+<a class="app" href="apps/invoice/" data-name="發票小幫手 記錄發票號碼，開獎時快速找末三碼。"><span class="icon">🧾</span><b>發票小幫手</b><small>記錄發票號碼，開獎時快速找末三碼。</small></a>
+<a class="app" href="apps/lunar/" data-name="農曆日期 國曆轉農曆，也能算生日、紀念日倒數。"><span class="icon">🌙</span><b>農曆日期</b><small>國曆轉農曆，也能算生日、紀念日倒數。</small></a>
+<a class="app" href="apps/english/" data-name="常用英文短句 出國、點餐、問路，點一下就唸給你聽。"><span class="icon">🗣️</span><b>常用英文短句</b><small>出國、點餐、問路，點一下就唸給你聽。</small></a>
+<a class="app" href="apps/emergency/" data-name="緊急聯絡卡 把重要資訊存在手機，緊急時一按撥號。"><span class="icon">🆘</span><b>緊急聯絡卡</b><small>把重要資訊存在手機，緊急時一按撥號。</small></a>
+<a class="app" href="apps/garbage/" data-name="垃圾清運提醒 設定你家的清運星期與時間，不再錯過垃圾車。"><span class="icon">🚛</span><b>垃圾清運提醒</b><small>設定你家的清運星期與時間，不再錯過垃圾車。</small></a></div>
+<div class="card"><h2>喜歡這個小工具？</h2><p class="muted">按下方「安裝到桌面」，就能像 App 一樣從手機桌面開啟。免費使用，歡迎分享與二創，請保留 lin2026 小標誌。</p>
+<div class="row"><button onclick="installApp()">📲 安裝到桌面</button><button class="secondary" onclick="shareApp()">分享給朋友</button></div></div>
+</main><footer>lin2026 © 免費小工具 · 資料只存在你的手機（有註明者除外）</footer>
+<div class="installbar"><p><b>lin2026 免費小工具</b><br>存到桌面，下次一按就開</p><button onclick="installApp()">安裝</button></div>
+<script>const SW_PATH="./sw.js";
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
+async function installApp(){
+  if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;return;}
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  alert(ios?'iPhone / iPad 安裝方法：\n1. 用 Safari 開啟本頁\n2. 點下方「分享」按鈕\n3. 選「加入主畫面」\n4. 點「新增」，桌面就會出現捷徑':'Android 安裝方法：\n1. 用 Chrome 開啟本頁\n2. 點右上角 ⋮ 選單\n3. 選「安裝應用程式」或「加入主畫面」\n\n若已安裝，桌面會直接開啟這個 App。');
+}
+async function shareApp(){
+  const data={title:document.title,text:document.title+'｜lin2026 免費小工具，歡迎分享與二創',url:location.href};
+  if(navigator.share){try{await navigator.share(data)}catch(e){}}
+  else{await navigator.clipboard.writeText(data.text+' '+data.url);alert('連結已複製，可以貼給朋友了！');}
+}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register(SW_PATH).catch(()=>{}));}
+
+
+function filterApps(){const s=q.value.trim();
+ document.querySelectorAll('.app').forEach(el=>el.style.display=el.dataset.name.includes(s)?'':'none');}
+</script></body></html>
