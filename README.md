@@ -1,10 +1,10 @@
 # lin2026
 
-網站：https://yiyi260303-cloud.github.io/lin2026-apps/ 免費小工具（20 個 HTML / PWA App）
+網站：https://yiyi260303-cloud.github.io/lin2026-apps/ 免費小工具（21 個 HTML / PWA App）
 
 免費、免下載、不用註冊。開啟任一 App 後按「安裝到桌面」，即可存成手機桌面捷徑（PWA）。歡迎分享與二創，請保留 lin2026 小標誌與本說明。
 
-## 20 個 App
+## 21 個 App
 1. 🧮 [計算機](apps/calculator/) — 買東西、算帳、AA 制都好用，大按鈕不怕按錯。
 2. 💰 [記帳本](apps/expense/) — 隨手記支出，自動加總，資料存在手機裡不外傳。
 3. ✅ [待辦清單](apps/todo/) — 買菜、繳費、重要事情先記下來，做完打勾。
@@ -25,6 +25,7 @@
 18. 🗣️ [常用英文短句](apps/english/) — 出國、點餐、問路，點一下就唸給你聽。
 19. 🆘 [緊急聯絡卡](apps/emergency/) — 把重要資訊存在手機，緊急時一按撥號。
 20. 🚛 [垃圾清運提醒](apps/garbage/) — 設定你家的清運星期與時間，不再錯過垃圾車。
+21. 🎬 [影片復刻分鏡拆段](apps/storyboard/) — 把喜歡的影片拆成逐段生成提示詞，忠於原著做完整再接起來。
 
 ## 發布到 GitHub Pages
 1. 在 GitHub 建立公開 repository（建議名稱：`lin2026-apps`）。

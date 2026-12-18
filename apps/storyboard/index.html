@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>🎬 影片復刻分鏡拆段｜lin2026</title>
+<meta name="description" content="把喜歡的影片內容拆成一段一段的生成提示詞，忠於原著、做完整再接起來。">
+<meta property="og:type" content="website"><meta property="og:title" content="🎬 影片復刻分鏡拆段｜lin2026">
+<meta property="og:description" content="把喜歡的影片內容拆成一段一段的生成提示詞，忠於原著、做完整再接起來。 免費、免下載，按「安裝到桌面」存成捷徑，歡迎分享與二創。">
+<meta property="og:image" content="https://yiyi260303-cloud.github.io/lin2026-apps/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f766e"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../../icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="🎬 影片復刻分鏡拆段">
+<link rel="apple-touch-icon" href="../../icons/icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background:#f4f7f5;color:#17352b}
+header{position:sticky;top:0;background:#0f766e;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+header b{font-size:17px}.logo{margin-left:auto;background:#fff;color:#0f766e;border-radius:999px;padding:4px 10px;font-weight:900;font-size:13px}
+main{max-width:640px;margin:0 auto;padding:18px 16px 110px}.installbar{position:fixed;left:12px;right:12px;bottom:12px;max-width:616px;margin:auto;background:#17352b;color:#fff;border-radius:16px;padding:12px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:9}.installbar p{flex:1;margin:0;font-size:14px;line-height:1.4}.installbar button{background:#f59e0b;color:#111827;white-space:nowrap}.card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 4px 18px rgba(0,0,0,.07);margin:14px 0}
+h1{font-size:25px;margin:4px 0}.muted{color:#5b6b64;font-size:14px;line-height:1.6}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:13px;border:1.5px solid #cbd5d1;border-radius:12px;font-size:16px;background:#fff;font-family:inherit}
+textarea{min-height:150px;line-height:1.6}
+button{border:0;border-radius:12px;padding:14px 18px;font-size:16px;font-weight:800;cursor:pointer}
+.primary{background:#0f766e;color:#fff;width:100%;margin-top:16px}
+.copy{background:#e6f2ef;color:#0f766e;padding:9px 14px;font-size:14px}
+.seg{white-space:pre-wrap;line-height:1.65;background:#f8faf9;border:1px solid #e2eae7;border-radius:12px;padding:13px;margin:10px 0;font-size:15px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pill{background:#0f766e;color:#fff;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:800}
+footer{text-align:center;color:#5b6b64;font-size:13px;padding:10px}
+</style></head><body>
+<header><a href="../../" style="color:#fff;text-decoration:none;font-weight:700">🎬 影片復刻分鏡拆段</a><span class="logo">lin2026</span></header>
+<main>
+<div class="card">
+<h1>忠於原著，一段一段做完整</h1>
+<p class="muted">把原影片的內容或台詞貼進來，選好風格，這裡會自動拆成每段的生成提示詞。逐段生成後再接成一支完整影片，就不用只做精華版。</p>
+<label>影片名稱（可不填）</label>
+<input id="title" placeholder="例如：蘇東坡說書">
+<label>改成什麼風格？</label>
+<select id="style">
+<option>真人版（寫實真人、自然光線）</option>
+<option>卡通版（明亮卡通動畫）</option>
+<option>復古動畫版（賽璐璐手繪感）</option>
+<option>保持原風格，只照原分鏡重做</option>
+</select>
+<label>角色與穿著（可不填）</label>
+<input id="cast" placeholder="例如：學生制服、坐著說書">
+<label>每段大約幾秒？</label>
+<select id="secs"><option>10</option><option selected>15</option><option>20</option></select>
+<label>原影片內容／台詞（照順序貼上）</label>
+<textarea id="script" placeholder="把原影片從頭到尾的內容或台詞貼在這裡，一句一句寫也可以。"></textarea>
+<button class="primary" onclick="build()">拆成分段提示詞</button>
+<p class="muted" id="hint"></p>
+</div>
+<div id="out"></div>
+<div class="card"><h2>喜歡這個小工具？</h2><p class="muted">按下方「安裝到桌面」，就能像 App 一樣從手機桌面開啟。免費使用，歡迎分享與二創，請保留 lin2026 小標誌。</p>
+<div class="row"><button class="primary" style="width:auto;margin-top:0" onclick="installApp()">📲 安裝到桌面</button><button class="copy" onclick="shareApp()">分享給朋友</button></div></div>
+</main><footer>lin2026 © 免費小工具 · 資料只存在你的手機（有註明者除外）</footer>
+<div class="installbar"><p><b>🎬 影片復刻分鏡拆段</b><br>存到桌面，下次一按就開</p><button onclick="installApp()">安裝</button></div>
+<script>const SW_PATH="../../sw.js";
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
+async function installApp(){
+  if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;return;}
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  alert(ios?'iPhone / iPad 安裝方法：\n1. 用 Safari 開啟本頁\n2. 點下方「分享」按鈕\n3. 選「加入主畫面」\n4. 點「新增」，桌面就會出現捷徑':'Android 安裝方法：\n1. 用 Chrome 開啟本頁\n2. 點右上角 ⋮ 選單\n3. 選「安裝應用程式」或「加入主畫面」\n\n若已安裝，桌面會直接開啟這個 App。');
+}
+async function shareApp(){
+  const data={title:document.title,text:document.title+'｜lin2026 免費小工具，歡迎分享與二創',url:location.href};
+  if(navigator.share){try{await navigator.share(data)}catch(e){}}
+  else{await navigator.clipboard.writeText(data.text+' '+data.url);alert('連結已複製，可以貼給朋友了！');}
+}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register(SW_PATH).catch(()=>{}));}
+</script>
+<script>
+function splitScript(text, maxChars){
+  var parts = (text.replace(/\r/g,'').match(/[^。！？!?…\n]+[。！？!?…]?/g)||[]).map(function(s){return s.trim();}).filter(Boolean);
+  var chunks=[], cur='';
+  parts.forEach(function(p){
+    if(cur && (cur+p).length > maxChars){ chunks.push(cur); cur=p; }
+    else cur += p;
+    while(cur.length > maxChars*1.6){ chunks.push(cur.slice(0,maxChars)); cur=cur.slice(maxChars); }
+  });
+  if(cur) chunks.push(cur);
+  return chunks;
+}
+function build(){
+  var script=document.getElementById('script').value.trim();
+  var hint=document.getElementById('hint'), out=document.getElementById('out');
+  if(!script){ hint.textContent='先貼上原影片的內容或台詞，我再幫你拆段。'; out.innerHTML=''; return; }
+  hint.textContent='';
+  var secs=+document.getElementById('secs').value;
+  var style=document.getElementById('style').value;
+  var cast=document.getElementById('cast').value.trim();
+  var title=document.getElementById('title').value.trim();
+  var chunks=splitScript(script, secs*4);
+  out.innerHTML='';
+  chunks.forEach(function(c,i){
+    var prompt=(title?('《'+title+'》'):'')+'第 '+(i+1)+' 段／共 '+chunks.length+' 段，約 '+secs+' 秒。\n'
+      +'風格：'+style+'。\n'
+      +(cast?('角色與穿著：'+cast+'。\n'):'')
+      +'內容（忠於原著，不要改、不要加戲，照原順序）：'+c+'\n'
+      +'同一角色、同一場景、同一服裝要和前後段一致，方便之後接成完整一支。';
+    var card=document.createElement('div'); card.className='card';
+    var row=document.createElement('div'); row.className='row';
+    row.innerHTML='<span class="pill">第 '+(i+1)+' 段</span>';
+    var btn=document.createElement('button'); btn.className='copy'; btn.textContent='複製這段';
+    btn.onclick=function(){ navigator.clipboard.writeText(prompt).then(function(){ btn.textContent='已複製 ✓'; setTimeout(function(){btn.textContent='複製這段';},1500); }); };
+    row.appendChild(btn); card.appendChild(row);
+    var pre=document.createElement('div'); pre.className='seg'; pre.textContent=prompt; card.appendChild(pre);
+    out.appendChild(card);
+  });
+  var done=document.createElement('div'); done.className='card';
+  done.innerHTML='<b>全部 '+chunks.length+' 段拆好了。</b><p class="muted">逐段生成、確認每段都像原著，再依順序接成一支完整影片。哪一段不像，就只重做那一段再接回去。</p>';
+  out.appendChild(done);
+  out.scrollIntoView({behavior:'smooth'});
+}
+</script></body></html>
